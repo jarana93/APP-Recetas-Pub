@@ -6,5 +6,9 @@ class RecipeService:
         return await RecipeRepository.create_recipe(data)
 
     @staticmethod
-    async def search(ingredientes=None, tipo_cocina=None):
-        return await RecipeRepository.search_recipes(ingredientes, tipo_cocina)
+    async def search(nombre = None, ingredientes=None, tipo_cocina=None):
+        return await RecipeRepository.search_recipes(nombre, ingredientes, tipo_cocina)
+    
+    @staticmethod
+    async def count( ):
+        return await RecipeRepository.count_recipes()

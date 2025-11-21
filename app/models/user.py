@@ -1,13 +1,17 @@
 from beanie import Document
 from pydantic import EmailStr
-from datetime import datetime
+from datetime import datetime, timezone
+from bson import ObjectId
+from typing import Optional, List
 
 class User(Document):
-    nombre: str
-    email: EmailStr
+    _id : Optional [ObjectId] = None
+    username: str
     password_hash: str
-    fecha_registro: datetime = datetime.utcnow()
-
+    # email: EmailStr
+    email: str
+    fecha_registro: datetime = datetime.now(timezone.utc)
+ 
     class Settings:
-        name = "users"
+        name = "Users"
         indexes = ["email"]

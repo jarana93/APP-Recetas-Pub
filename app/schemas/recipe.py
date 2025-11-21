@@ -1,20 +1,20 @@
 from pydantic import BaseModel
-from typing import List, Optional
+from typing import List, Optional, Dict
 
 class IngredientCreate(BaseModel):
-    nombre: str
     cantidad: float
     unidad: str
 
 class RecipeCreate(BaseModel):
-    titulo: str
-    descripcion: Optional[str]
-    tipo_cocina: List[str]
-    ingredientes: List[IngredientCreate]
-    pasos: List[str]
+    nombre: str
+    descripcion: Optional[str] = None
+    tipo_cocina: Optional[List[str]] = None
+    ingredientes: Dict[str, IngredientCreate]
+    pasos: Dict[str, str]
+    username: str
 
 class RecipeRead(BaseModel):
     id: str
-    titulo: str
-    tipo_cocina: List[str]
-    ingredientes: List[IngredientCreate]
+    nombre: str
+    tipo_cocina: Optional[List[str]]
+    ingredientes: Dict[str, IngredientCreate]

@@ -1,12 +1,26 @@
 from fastapi import FastAPI
-from app.core.database import init_db
+from contextlib import asynccontextmanager
+from app.core.database import init_db, test_connection
 from app.routers import user_router, recipe_router
 
 app = FastAPI(title="Recetario MongoDB API")
 
-@app.on_event("startup")
-async def startup():
+# @app.on_event("startup")
+# async def startup():
+#     await init_db()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Evento de startup
     await init_db()
+
+    # Ceder el control a la aplicación
+    yield
+
+    # Evento de shutdown (opcional)
+
+app = FastAPI(title="Recetario MongoDB API", lifespan=lifespan)
 
 app.include_router(user_router.router)
 app.include_router(recipe_router.router)

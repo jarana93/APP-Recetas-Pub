@@ -8,8 +8,8 @@ class UserService:
         existing = await UserRepository.get_by_email(email)
         if existing:
             raise HTTPException(status_code=400, detail="Email ya registrado")
-        password_hash = hash_password(password)
-        return await UserRepository.create_user(nombre, email, password_hash)
+        # password_hash = hash_password(password)
+        return await UserRepository.create_user(nombre, email, password)
 
     @staticmethod
     async def login(email: str, password: str):

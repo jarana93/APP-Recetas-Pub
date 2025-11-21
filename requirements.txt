@@ -1,22 +1,25 @@
-# --- Framework principal ---
+# Dependencias principales usadas por el código actual
+# FastAPI + servidor ASGI
 fastapi==0.115.0
 uvicorn[standard]==0.30.6
 
-# --- MongoDB ODM (asíncrono) ---
+# MongoDB asíncrono (Beanie sobre Motor)
 beanie==1.26.0
 motor==3.4.0
+# dnspython ayuda con conexiones mongodb+srv (Atlas)
+dnspython==2.3.0
 
-# --- Validación y modelado ---
+# Validación y settings (Pydantic v2 + settings)
 pydantic[email]==2.9.2
 pydantic-settings==2.11.0
 
-# --- Seguridad y autenticación ---
+# Seguridad / autenticación
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
 
-# --- Utilidades generales ---
+# Variables de entorno
 python-dotenv==1.0.1
 
-# --- Testing (opcional, recomendable) ---
+# Herramientas de testing (opcional)
 pytest==8.3.3
 httpx==0.27.0

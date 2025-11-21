@@ -1,11 +1,11 @@
 from pydantic import BaseModel, EmailStr
 
 class UserCreate(BaseModel):
-    nombre: str
+    username: str
     email: EmailStr
     password: str
 
 class UserRead(BaseModel):
-    id: str
-    nombre: str
-    email: EmailStr
+    _id: str
+    username: str
+    email: str

@@ -1,0 +1,34 @@
+{
+
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: Uvicorn (integrated)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--reload", "--port", "8000"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+
+    // "version": "0.2.0",
+    // "configurations": [
+    //     {
+    //         "name": "Python: FastAPI",
+    //         "type": "debugpy",
+    //         "request": "launch",
+    //         "module": "uvicorn",
+    //         "args": [
+    //             "main:app",
+    //             "--reload",
+    //             "--port",
+    //             "8000"
+    //         ],
+    //         "jinja": true,
+    //         "justMyCode": true
+    //     }
+    // ]
+    
+}

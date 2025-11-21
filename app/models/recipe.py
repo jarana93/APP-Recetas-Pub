@@ -1,23 +1,28 @@
 from beanie import Document, Indexed
 from pydantic import BaseModel
 from datetime import datetime
-from typing import List, Optional
+from typing import List, Optional, Dict
 from bson import ObjectId
+from app.models.user import User
 
-class Ingredient(BaseModel):
-    nombre: str
-    cantidad: float
-    unidad: str
+class IngredientInfo(BaseModel):
+    cantidad: Optional[float] = None
+    unidad: Optional[str] = None
 
 class Recipe(Document):
-    titulo: str
-    descripcion: Optional[str]
-    tipo_cocina: List[str]  # tags
-    ingredientes: List[Ingredient]
-    pasos: List[str]
-    usuario_id: ObjectId
-    fecha_creacion: datetime = datetime.utcnow()
+    _id : Optional [ObjectId] = None
+    nombre: str
+    tipo_cocina: Optional[List[str]] = None # tags
+    ingredientes:  Dict[str, IngredientInfo] 
+    pasos: Dict[str, str]
+    username: str
 
     class Settings:
-        name = "recipes"
-        indexes = ["tipo_cocina", "ingredientes.nombre", "usuario_id"]
+        name = "Recetas"
+        indexes = ["tipo_cocina", "usuario_id"]
+        
+    model_config = {
+        "arbitrary_types_allowed": True
+    }
+
+

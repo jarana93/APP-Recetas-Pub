@@ -1,8 +1,7 @@
-from beanie import Document, Indexed
+from beanie import Document, Indexed, PydanticObjectId
 from pydantic import BaseModel
 from datetime import datetime
 from typing import List, Optional, Dict
-from bson import ObjectId
 from app.models.user import User
 
 class IngredientInfo(BaseModel):
@@ -10,7 +9,7 @@ class IngredientInfo(BaseModel):
     unidad: Optional[str] = None
 
 class Recipe(Document):
-    _id : Optional [ObjectId] = None
+    _id : Optional [PydanticObjectId] = None
     nombre: str
     tipo_cocina: Optional[List[str]] = None # tags
     ingredientes:  Dict[str, IngredientInfo] 

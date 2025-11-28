@@ -18,3 +18,9 @@ class RecipeRead(BaseModel):
     nombre: str
     tipo_cocina: Optional[List[str]]
     ingredientes: Dict[str, IngredientCreate]
+
+class RecipeUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    ingredients: Optional[List[str]] = None
+    tags: Optional[List[str]] = None

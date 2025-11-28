@@ -10,11 +10,14 @@ class Settings(BaseSettings):
     COLLECTION_USERS: str = "Users"
     COLLECTION_RECETAS: str = "Recetas"
     
-    SECRET_KEY: str = "super_secret_key"  # para JWT
+    SECRET_KEY: str  # para JWT
     ALGORITHM: str = "HS256"
 
     class Config:
         env_file = ".env"
 
 settings = Settings( ATLAS_URI= str(config["ATLAS_URI"]), 
-                     DB_NAME= str(config["DB_NAME"]) )
+                     DB_NAME= str(config["DB_NAME"]),
+                     SECRET_KEY=str(config["SECRET_KEY"]),
+                     ALGORITHM= str(config["ALGORITHM"])  
+                       )

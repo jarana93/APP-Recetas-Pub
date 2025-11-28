@@ -8,10 +8,10 @@ class User(Document):
     _id : Optional [ObjectId] = None
     username: str
     password_hash: str
-    # email: EmailStr
-    email: str
+    email: EmailStr
     fecha_registro: datetime = datetime.now(timezone.utc)
  
     class Settings:
         name = "Users"
         indexes = ["email"]
+ 

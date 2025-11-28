@@ -1,21 +1,74 @@
-from typing import List, Optional, Dict
-from fastapi import APIRouter
-from app.schemas.recipe import RecipeCreate
+from typing import List, Optional, Dict,Any
+from fastapi import APIRouter, Depends, HTTPException, status
+from beanie import Document, Indexed, PydanticObjectId
+
+from app.schemas.recipe import RecipeCreate, RecipeUpdate
+from app.schemas.user import UserRead
 from app.services.recipe_service import RecipeService
-from app.models.recipe import IngredientInfo
+from app.models.recipe import IngredientInfo, Recipe
+from app.models.user import User
+from app.core.security import get_current_user
 
 router = APIRouter(prefix="/recipes", tags=["Recipes"])
 
 @router.post("/")
-async def create_recipe(recipe: RecipeCreate, usuario_id: str):
+async def create_recipe(recipe: RecipeCreate, current_user: User = Depends(get_current_user)):
     data = recipe.model_dump()
-    data["usuario_id"] = usuario_id
+    data["usuario_id"] = current_user.id
     return await RecipeService.create_recipe(data)
  
 @router.get("/search")
-async def search_recipes(nombre: Optional[str] = None, ingredientes: Optional[Dict[str, IngredientInfo]] = None, tipo_cocina: Optional[List[str]] = None):
+async def search_recipes(
+    nombre: Optional[str] = None, 
+    ingredientes: Optional[Dict[str, IngredientInfo]] = None,
+    tipo_cocina: Optional[List[str]] = None
+    ):
     return await RecipeService.search(nombre, ingredientes, tipo_cocina)
 
 @router.get("/num_recetas")
 async def num_recetas():
     return await RecipeService.count()
+
+@router.patch("/recipes/{recipe_id}", response_model=Recipe)
+async def update_recipe(
+    recipe_id: PydanticObjectId,
+    recipe_update: RecipeUpdate,
+    current_user: User = Depends(get_current_user)
+) -> Any:
+    """
+    Actualiza una receta existente.
+    Solo permite la actualización si el usuario actual es el creador de la receta.
+    """
+    
+    # 1. Buscar la receta en la BBDD
+    recipe = await Recipe.get(recipe_id)
+    
+    # 2. Verificar si existe
+    if not recipe:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Receta no encontrada"
+        )
+        
+    # 3. VERIFICACIÓN DE SEGURIDAD (Authorization)
+    # Comparamos el ID del dueño de la receta con el ID del usuario logueado
+    if recipe.username != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="No tienes permisos para editar esta receta"
+        )
+
+    # 4. Preparar datos de actualización
+    # exclude_unset=True es CRUCIAL: ignora los campos que el usuario no envió
+    update_data = recipe_update.model_dump(exclude_unset=True)
+
+    # Si no hay datos para actualizar, devolvemos la receta tal cual
+    if not update_data:
+        return recipe
+
+    # 5. Aplicar cambios y guardar en Mongo
+    # Usamos el operador $set de Mongo para ser eficientes
+    await recipe.set(update_data)
+    
+    # 6. Devolver la receta actualizada
+    return recipe

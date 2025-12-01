@@ -72,3 +72,40 @@ async def update_recipe(
     
     # 6. Devolver la receta actualizada
     return recipe
+
+@router.delete("/recipes/{recipe_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_recipe(
+    recipe_id: PydanticObjectId,
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Elimina una receta.
+    Reglas:
+    1. La receta debe existir.
+    2. El usuario autenticado debe ser el dueño (owner_id).
+    """
+    
+    # 1. Buscar la receta
+    recipe = await Recipe.get(recipe_id)
+    
+    # 2. Validar existencia
+    if not recipe:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="La receta no existe."
+        )
+        
+    # 3. VERIFICACIÓN DE SEGURIDAD (Ownership Check)
+    # Comparamos PydanticObjectId con PydanticObjectId
+    if recipe.owner_id != current_user.id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="No tienes permiso para eliminar esta receta."
+        )
+
+    # 4. Eliminar el documento de MongoDB
+    await recipe.delete()
+    
+    # 5. Retornar respuesta vacía (204 No Content)
+    # Al definir status_code=204 en el decorador, FastAPI sabe que no debe esperar un return
+    return None

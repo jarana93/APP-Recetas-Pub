@@ -24,3 +24,9 @@ class RecipeUpdate(BaseModel):
     description: Optional[str] = None
     ingredients: Optional[List[str]] = None
     tags: Optional[List[str]] = None
+
+# class RecipeDelete(BaseModel):
+#     title: Optional[str] = None
+#     description: Optional[str] = None
+#     ingredients: Optional[List[str]] = None
+#     tags: Optional[List[str]] = None

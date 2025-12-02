@@ -15,10 +15,11 @@ class Recipe(Document):
     ingredientes:  Dict[str, IngredientInfo] 
     pasos: Dict[str, str]
     username: str
+    # username_id: PydanticObjectId
 
     class Settings:
         name = "Recetas"
-        indexes = ["tipo_cocina", "usuario_id"]
+        indexes = ["tipo_cocina", "username"]
         
     model_config = {
         "arbitrary_types_allowed": True

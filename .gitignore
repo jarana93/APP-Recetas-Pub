@@ -1,0 +1,138 @@
+# Entorno virtual
+# .venv/
+# venv/
+# env/
+# ENV/
+# .env.local
+# .env.*.local
+
+# Variables de entorno
+# .env
+.env.example
+
+# IDE / Editores
+# .vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+.project
+.pydevproject
+.settings/
+*.code-workspace
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Debugpy
+.debugpy/
+
+# Directorios temporales
+tmp/
+temp/
+*.tmp
+
+# Logs
+*.log
+logs/
+
+# Base de datos local
+*.db
+*.sqlite
+*.sqlite3
+mongodata/
+.mongodb/
+
+# Archivos del sistema operativo
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE específicos
+# .vscode/settings.json
+# .vscode/launch.json
+.idea/workspace.xml
+
+# Archivos de Postman / REST
+.restclient/
+*.http.history
+
+# OS específico
+.Spotlight-V100
+.Trashes
+
+# Node (si usas herramientas de build)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Compilados
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Secretos
+secrets/
+.secrets/
+private_key*
+public_key*
+
+# Certificados
+*.pem
+*.crt
+*.key
+
+# Docker (si lo usas)
+docker-compose.override.yml
+.dockerignore
+
+# Archivos de configuración local
+config.local.py
+settings.local.py
+
+# Caché de pip
+~/.cache/pip
+
+# Archivos temporales de IDE
+.vscode/.DS_Store
+.idea/.DS_Store

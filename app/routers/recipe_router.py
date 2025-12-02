@@ -52,7 +52,7 @@ async def update_recipe(
         
     # 3. VERIFICACIÓN DE SEGURIDAD (Authorization)
     # Comparamos el ID del dueño de la receta con el ID del usuario logueado
-    if recipe.username != current_user.id:
+    if recipe.username != current_user.username:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="No tienes permisos para editar esta receta"
@@ -97,7 +97,7 @@ async def delete_recipe(
         
     # 3. VERIFICACIÓN DE SEGURIDAD (Ownership Check)
     # Comparamos PydanticObjectId con PydanticObjectId
-    if recipe.owner_id != current_user.id:
+    if recipe.username != current_user.username:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="No tienes permiso para eliminar esta receta."

@@ -5,6 +5,7 @@ from app.core.config import settings
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from app.models.user import User
+from bson import ObjectId
 import bcrypt
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -73,7 +74,14 @@ async def get_current_user(
         raise credentials_exception
     
     # Buscar el usuario en la base de datos
-    user = await User.find_one(User.id == user_id)
+    try:
+        # Convertir el string a ObjectId si es necesario
+        if isinstance(user_id, str):
+            user_id = ObjectId(user_id)
+    except Exception:
+        raise credentials_exception
+    
+    user = await User.find_one({"_id": user_id})
     
     if user is None:
         raise credentials_exception

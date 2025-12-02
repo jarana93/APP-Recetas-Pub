@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Python: Uvicorn (integrated)",
+      "name": "Python: debugpy Uvicorn",
       "type": "debugpy",
       "request": "launch",
       "module": "uvicorn",

@@ -1,5 +1,6 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Optional, Dict
+from bson import ObjectId
 
 class IngredientCreate(BaseModel):
     cantidad: float
@@ -13,6 +14,18 @@ class RecipeCreate(BaseModel):
     pasos: Dict[str, str]
     username: str
 
+class RecipeResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True, from_attributes=True)
+    
+    id: str
+    nombre: str
+    descripcion: Optional[str] = None
+    tipo_cocina: Optional[List[str]] = None
+    ingredientes: Dict[str, IngredientCreate]
+    pasos: Dict[str, str]
+    username: str
+    usuario_id: Optional[str] = None
+
 class RecipeRead(BaseModel):
     id: str
     nombre: str
@@ -20,13 +33,8 @@ class RecipeRead(BaseModel):
     ingredientes: Dict[str, IngredientCreate]
 
 class RecipeUpdate(BaseModel):
-    title: Optional[str] = None
-    description: Optional[str] = None
-    ingredients: Optional[List[str]] = None
-    tags: Optional[List[str]] = None
-
-# class RecipeDelete(BaseModel):
-#     title: Optional[str] = None
-#     description: Optional[str] = None
-#     ingredients: Optional[List[str]] = None
-#     tags: Optional[List[str]] = None
+    nombre: Optional[str] = None
+    descripcion: Optional[str] = None
+    tipo_cocina: Optional[List[str]] = None
+    ingredientes: Optional[Dict[str, IngredientCreate]] = None
+    pasos: Optional[Dict[str, str]] = None

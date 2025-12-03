@@ -1,21 +1,23 @@
 import sys
 import os
-# Ensure the project root is in the Python path for imports
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 import pytest
 import pytest_asyncio
 import asyncio
-from typing import AsyncGenerator
+from typing import AsyncGenerator, cast, Any
 from httpx import AsyncClient, ASGITransport
 from unittest.mock import patch, AsyncMock
 
 from app.main import app
 from app.core.config import settings
 from beanie import init_beanie
+from pymongo.asynchronous.database import AsyncDatabase
 from motor.motor_asyncio import AsyncIOMotorClient
 from app.models.recipe import Recipe
 from app.models.user import User
 from app.core.security import create_access_token, hash_password
+
+# Ensure the project root is in the Python path for imports
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 # Override database name for tests
 settings.DB_NAME = "test_recetario_db"
@@ -27,7 +29,10 @@ async def test_db():
     """Initialize test database and clear it after tests."""
     client = AsyncIOMotorClient(settings.ATLAS_URI)
     db = client[settings.DB_NAME]
-    await init_beanie(database=db, document_models=[Recipe, User])
+    """Problema de tipos porque beanie espera un tipo propio (AsyncDatabase), pero db es AsyncIOMotorDatabase.
+    Realemente son compatibles porque AsyncIOMotorDatabase hereda de AsyncDatabase, pero mypy no lo detecta."""
+    db_casted = cast( AsyncDatabase, db)
+    await init_beanie(database=db_casted, document_models=[Recipe, User])
     yield
     await client.drop_database(settings.DB_NAME)
 
@@ -36,7 +41,7 @@ async def client(test_db) -> AsyncGenerator[AsyncClient, None]:
     """Create an async client for testing."""
     # Prevent app from re-initializing Beanie
     with patch("app.main.init_db", new_callable=AsyncMock):
-        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+        async with AsyncClient(transport=ASGITransport(app=cast(Any, app)), base_url="http://test") as ac:
             yield ac
 
 @pytest_asyncio.fixture(scope="function")

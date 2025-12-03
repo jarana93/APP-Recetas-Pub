@@ -2,7 +2,7 @@ from typing import List, Optional, Dict,Any
 from fastapi import APIRouter, Depends, HTTPException, status
 from beanie import Document, Indexed, PydanticObjectId
 
-from app.schemas.recipe import RecipeCreate, RecipeUpdate
+from app.schemas.recipe import RecipeCreate, RecipeUpdate, RecipeResponse
 from app.schemas.user import UserRead
 from app.services.recipe_service import RecipeService
 from app.models.recipe import IngredientInfo, Recipe
@@ -11,11 +11,24 @@ from app.core.security import get_current_user
 
 router = APIRouter(prefix="/recipes", tags=["Recipes"])
 
-@router.post("/")
+@router.post("/", response_model=RecipeResponse)
 async def create_recipe(recipe: RecipeCreate, current_user: User = Depends(get_current_user)):
     data = recipe.model_dump()
     data["usuario_id"] = current_user.id
-    return await RecipeService.create_recipe(data)
+    recipe_obj = await RecipeService.create_recipe(data)
+    # Convertir ObjectId a string para la respuesta
+    recipe_id_str = str(recipe_obj.id)
+    return {
+        "id": recipe_id_str,
+        "_id": recipe_id_str,
+        "nombre": recipe_obj.nombre,
+        "descripcion": recipe_obj.descripcion,
+        "tipo_cocina": recipe_obj.tipo_cocina,
+        "ingredientes": recipe_obj.ingredientes,
+        "pasos": recipe_obj.pasos,
+        "username": recipe_obj.username,
+        "usuario_id": str(recipe_obj.usuario_id) if recipe_obj.usuario_id else None
+    }
  
 @router.get("/search")
 async def search_recipes(

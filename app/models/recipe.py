@@ -11,11 +11,12 @@ class IngredientInfo(BaseModel):
 class Recipe(Document):
     _id : Optional [PydanticObjectId] = None
     nombre: str
+    descripcion: Optional[str] = None
     tipo_cocina: Optional[List[str]] = None # tags
     ingredientes:  Dict[str, IngredientInfo] 
     pasos: Dict[str, str]
     username: str
-    # username_id: PydanticObjectId
+    usuario_id: Optional[PydanticObjectId] = None
 
     class Settings:
         name = "Recetas"

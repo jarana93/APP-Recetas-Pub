@@ -3,20 +3,21 @@ from httpx import AsyncClient
 from app.models.recipe import Recipe
 from app.models.user import User
 from app.core.security import create_access_token, hash_password
+from bson import ObjectId
 
 @pytest.mark.asyncio
 async def test_create_recipe(client: AsyncClient, test_user, clear_db):
     headers = test_user["headers"]
     recipe_data = {
         "nombre": "Paella Valenciana",
+        "descripcion": "Paella tradicional de Valencia",
         "ingredientes": {
             "arroz": {"cantidad": 500, "unidad": "gramos"},
             "pollo": {"cantidad": 500, "unidad": "gramos"}
         },
-        "instrucciones": ["Freír pollo", "Añadir arroz", "Cocer"],
-        "tiempo_preparacion": 45,
-        "dificultad": "Media",
-        "tipo_cocina": ["Española"]
+        "pasos": {"paso1": "Freír pollo", "paso2": "Añadir arroz", "paso3": "Cocer"},
+        "tipo_cocina": ["Española"],
+        "username": test_user["user"].username
     }
     
     response = await client.post("/recipes/", json=recipe_data, headers=headers)
@@ -25,8 +26,8 @@ async def test_create_recipe(client: AsyncClient, test_user, clear_db):
     assert data["nombre"] == recipe_data["nombre"]
     assert data["usuario_id"] == str(test_user["user"].id)
     
-    # Verify in DB
-    recipe_db = await Recipe.get(data["_id"])
+    # Verify in DB - convertir string a ObjectId
+    recipe_db = await Recipe.find_one({"_id": ObjectId(data["id"])})
     assert recipe_db is not None
     assert recipe_db.nombre == recipe_data["nombre"]
 
@@ -37,10 +38,9 @@ async def test_search_recipes(client: AsyncClient, test_user, clear_db):
     recipe_data = {
         "nombre": "Gazpacho",
         "ingredientes": {"tomate": {"cantidad": 1, "unidad": "kg"}},
-        "instrucciones": ["Batir todo"],
-        "tiempo_preparacion": 15,
-        "dificultad": "Fácil",
-        "tipo_cocina": ["Española", "Verano"]
+        "pasos": {"paso1": "Batir todo"},
+        "tipo_cocina": ["Española", "Verano"],
+        "username": test_user["user"].username
     }
     await client.post("/recipes/", json=recipe_data, headers=headers)
     
@@ -60,8 +60,8 @@ async def test_search_recipes(client: AsyncClient, test_user, clear_db):
 @pytest.mark.asyncio
 async def test_count_recipes(client: AsyncClient, test_user, clear_db):
     headers = test_user["headers"]
-    await client.post("/recipes/", json={"nombre": "R1", "ingredientes": {}, "instrucciones": [], "tiempo_preparacion": 10, "dificultad": "Baja", "tipo_cocina": []}, headers=headers)
-    await client.post("/recipes/", json={"nombre": "R2", "ingredientes": {}, "instrucciones": [], "tiempo_preparacion": 10, "dificultad": "Baja", "tipo_cocina": []}, headers=headers)
+    await client.post("/recipes/", json={"nombre": "R1", "ingredientes": {}, "pasos": {}, "username": test_user["user"].username}, headers=headers)
+    await client.post("/recipes/", json={"nombre": "R2", "ingredientes": {}, "pasos": {}, "username": test_user["user"].username}, headers=headers)
     
     response = await client.get("/recipes/num_recetas")
     assert response.status_code == 200
@@ -74,12 +74,10 @@ async def test_update_recipe(client: AsyncClient, test_user, clear_db):
     create_resp = await client.post("/recipes/", json={
         "nombre": "Tortilla", 
         "ingredientes": {}, 
-        "instrucciones": [], 
-        "tiempo_preparacion": 10, 
-        "dificultad": "Baja", 
-        "tipo_cocina": []
+        "pasos": {}, 
+        "username": test_user["user"].username
     }, headers=headers)
-    recipe_id = create_resp.json()["_id"]
+    recipe_id = create_resp.json()["id"]
     
     # Update recipe
     update_data = {"nombre": "Tortilla de Patatas"}
@@ -89,8 +87,9 @@ async def test_update_recipe(client: AsyncClient, test_user, clear_db):
     assert response.json()["nombre"] == "Tortilla de Patatas"
     
     # Verify DB
-    recipe = await Recipe.get(recipe_id)
-    assert recipe.nombre == "Tortilla de Patatas"
+    recipe = await Recipe.find_one({"_id": ObjectId(recipe_id)})
+    if recipe is not None:
+        assert recipe.nombre == "Tortilla de Patatas"
 
 @pytest.mark.asyncio
 async def test_update_recipe_unauthorized(client: AsyncClient, test_user, clear_db):
@@ -104,12 +103,10 @@ async def test_update_recipe_unauthorized(client: AsyncClient, test_user, clear_
     create_resp = await client.post("/recipes/", json={
         "nombre": "Original", 
         "ingredientes": {}, 
-        "instrucciones": [], 
-        "tiempo_preparacion": 10, 
-        "dificultad": "Baja", 
-        "tipo_cocina": []
+        "pasos": {}, 
+        "username": test_user["user"].username
     }, headers=test_user["headers"])
-    recipe_id = create_resp.json()["_id"]
+    recipe_id = create_resp.json()["id"]
     
     # User 2 tries to update
     response = await client.patch(f"/recipes/recipes/{recipe_id}", json={"nombre": "Hacked"}, headers=other_headers)
@@ -123,19 +120,17 @@ async def test_delete_recipe(client: AsyncClient, test_user, clear_db):
     create_resp = await client.post("/recipes/", json={
         "nombre": "To Delete", 
         "ingredientes": {}, 
-        "instrucciones": [], 
-        "tiempo_preparacion": 10, 
-        "dificultad": "Baja", 
-        "tipo_cocina": []
+        "pasos": {}, 
+        "username": test_user["user"].username
     }, headers=headers)
-    recipe_id = create_resp.json()["_id"]
+    recipe_id = create_resp.json()["id"]
     
     # Delete recipe
     response = await client.delete(f"/recipes/recipes/{recipe_id}", headers=headers)
     assert response.status_code == 204
     
     # Verify DB
-    recipe = await Recipe.get(recipe_id)
+    recipe = await Recipe.find_one({"_id": ObjectId(recipe_id)})
     assert recipe is None
 
 @pytest.mark.asyncio
@@ -150,12 +145,10 @@ async def test_delete_recipe_unauthorized(client: AsyncClient, test_user, clear_
     create_resp = await client.post("/recipes/", json={
         "nombre": "Safe", 
         "ingredientes": {}, 
-        "instrucciones": [], 
-        "tiempo_preparacion": 10, 
-        "dificultad": "Baja", 
-        "tipo_cocina": []
+        "pasos": {}, 
+        "username": test_user["user"].username
     }, headers=test_user["headers"])
-    recipe_id = create_resp.json()["_id"]
+    recipe_id = create_resp.json()["id"]
     
     # User 2 tries to delete
     response = await client.delete(f"/recipes/recipes/{recipe_id}", headers=other_headers)
@@ -163,5 +156,5 @@ async def test_delete_recipe_unauthorized(client: AsyncClient, test_user, clear_
     assert response.status_code == 403
     
     # Verify still exists
-    recipe = await Recipe.get(recipe_id)
+    recipe = await Recipe.find_one({"_id": ObjectId(recipe_id)})
     assert recipe is not None

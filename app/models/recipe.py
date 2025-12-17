@@ -15,6 +15,7 @@ class Recipe(Document):
     tipo_cocina: Optional[List[str]] = None # tags
     ingredientes:  Dict[str, IngredientInfo] 
     pasos: Dict[str, str]
+    image_url: Optional[str] = None
     username: str
     usuario_id: Optional[PydanticObjectId] = None
 

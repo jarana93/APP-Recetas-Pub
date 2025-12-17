@@ -13,6 +13,7 @@ class RecipeCreate(BaseModel):
     ingredientes: Dict[str, IngredientCreate]
     pasos: Dict[str, str]
     username: str
+    image_url: Optional[str] = None
 
 class RecipeResponse(BaseModel):
     model_config = ConfigDict(populate_by_name=True, from_attributes=True)
@@ -23,6 +24,7 @@ class RecipeResponse(BaseModel):
     tipo_cocina: Optional[List[str]] = None
     ingredientes: Dict[str, IngredientCreate]
     pasos: Dict[str, str]
+    image_url: Optional[str] = None
     username: str
     usuario_id: Optional[str] = None
 
@@ -38,3 +40,4 @@ class RecipeUpdate(BaseModel):
     tipo_cocina: Optional[List[str]] = None
     ingredientes: Optional[Dict[str, IngredientCreate]] = None
     pasos: Optional[Dict[str, str]] = None
+    image_url: Optional[str] = None

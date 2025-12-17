@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from app.core.database import init_db, test_connection
-from app.routers import user_router, recipe_router
+from app.routers import user_router, recipe_router, upload_router
+from fastapi.staticfiles import StaticFiles
+import os
 
 app = FastAPI(title="Recetario MongoDB API")
 
@@ -22,5 +24,10 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Recetario MongoDB API", lifespan=lifespan)
 
+# Asegurar que existe el directorio de estáticos
+os.makedirs("static/images", exist_ok=True)
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
 app.include_router(user_router.router)
 app.include_router(recipe_router.router)
+app.include_router(upload_router.router)

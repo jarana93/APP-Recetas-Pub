@@ -81,7 +81,7 @@ async def test_update_recipe(client: AsyncClient, test_user, clear_db):
     
     # Update recipe
     update_data = {"nombre": "Tortilla de Patatas"}
-    response = await client.patch(f"/recipes/recipes/{recipe_id}", json=update_data, headers=headers)
+    response = await client.patch(f"/recipes/{recipe_id}", json=update_data, headers=headers)
     
     assert response.status_code == 200
     assert response.json()["nombre"] == "Tortilla de Patatas"
@@ -109,7 +109,7 @@ async def test_update_recipe_unauthorized(client: AsyncClient, test_user, clear_
     recipe_id = create_resp.json()["id"]
     
     # User 2 tries to update
-    response = await client.patch(f"/recipes/recipes/{recipe_id}", json={"nombre": "Hacked"}, headers=other_headers)
+    response = await client.patch(f"/recipes/{recipe_id}", json={"nombre": "Hacked"}, headers=other_headers)
     
     assert response.status_code == 403
 
@@ -126,7 +126,7 @@ async def test_delete_recipe(client: AsyncClient, test_user, clear_db):
     recipe_id = create_resp.json()["id"]
     
     # Delete recipe
-    response = await client.delete(f"/recipes/recipes/{recipe_id}", headers=headers)
+    response = await client.delete(f"/recipes/{recipe_id}", headers=headers)
     assert response.status_code == 204
     
     # Verify DB
@@ -151,7 +151,7 @@ async def test_delete_recipe_unauthorized(client: AsyncClient, test_user, clear_
     recipe_id = create_resp.json()["id"]
     
     # User 2 tries to delete
-    response = await client.delete(f"/recipes/recipes/{recipe_id}", headers=other_headers)
+    response = await client.delete(f"/recipes/{recipe_id}", headers=other_headers)
     
     assert response.status_code == 403
     

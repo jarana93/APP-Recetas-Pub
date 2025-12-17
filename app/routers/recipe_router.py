@@ -27,6 +27,7 @@ async def create_recipe(recipe: RecipeCreate, current_user: User = Depends(get_c
         "ingredientes": recipe_obj.ingredientes,
         "pasos": recipe_obj.pasos,
         "username": recipe_obj.username,
+        "image_url": recipe_obj.image_url,
         "usuario_id": str(recipe_obj.usuario_id) if recipe_obj.usuario_id else None
     }
  
@@ -42,7 +43,7 @@ async def search_recipes(
 async def num_recetas():
     return await RecipeService.count()
 
-@router.patch("/recipes/{recipe_id}", response_model=Recipe)
+@router.patch("/{recipe_id}", response_model=Recipe)
 async def update_recipe(
     recipe_id: PydanticObjectId,
     recipe_update: RecipeUpdate,
@@ -86,7 +87,7 @@ async def update_recipe(
     # 6. Devolver la receta actualizada
     return recipe
 
-@router.delete("/recipes/{recipe_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/{recipe_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_recipe(
     recipe_id: PydanticObjectId,
     current_user: User = Depends(get_current_user)

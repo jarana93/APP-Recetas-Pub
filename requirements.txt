@@ -3,6 +3,7 @@
 fastapi==0.115.0
 uvicorn==0.30.6
 starlette==0.38.6
+python-multipart==0.0.12
 
 # MongoDB asíncrono (Beanie sobre Motor)
 beanie==2.0.0

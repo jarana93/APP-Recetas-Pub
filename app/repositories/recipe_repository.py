@@ -1,5 +1,5 @@
-from app.models.recipe import Recipe
-from typing import List, Optional
+from app.models.recipe import Recipe, IngredientInfo
+from typing import List, Optional, Dict, Any
 
 class RecipeRepository:
     @staticmethod
@@ -8,20 +8,35 @@ class RecipeRepository:
         return await receta.insert()
 
     @staticmethod
-    async def search_recipes(nombre: Optional[str] = None, ingredientes: Optional[List[str]] = None, tipo_cocina: Optional[str] = None):
+    async def search_recipes(
+        nombre: Optional[str] = None, 
+        ingredientes: Optional[Dict[str, IngredientInfo]] = None,
+        tipo_cocina: Optional[List[str]] = None,
+        max_tiempo_preparacion: Optional[int] = None
+    ) -> List[Recipe]:
         query = {}
         if nombre:
+            # Búsqueda case-insensitive parcial
             query["nombre"] = {"$regex": nombre, "$options": "i"}
-            # query["nombre"] = nombre
-        if ingredientes:
-            query["ingredientes.nombre"] = {"$all": ingredientes}
+        
         if tipo_cocina:
-            query["tipo_cocina"] = tipo_cocina
-        recipes = await Recipe.find(query).to_list()
+             # $in busca si al menos uno de los valores está en la lista tipo_cocina
+            query["tipo_cocina"] = {"$in": tipo_cocina}
+            
+        if ingredientes:
+             # Búsqueda por ingredientes
+             for nombre_ing, info in ingredientes.items():
+                 # Validar existencia del ingrediente
+                 query[f"ingredientes.{nombre_ing}"] = {"$exists": True}
+                 # Si se especifica cantidad, buscar mayor o igual ($gte)
+                 if info.cantidad:
+                     query[f"ingredientes.{nombre_ing}.cantidad"] = {"$gte": info.cantidad}
 
-        return recipes
+        if max_tiempo_preparacion is not None:
+            query["tiempo_preparacion"] = {"$lte": max_tiempo_preparacion}
+                     
+        return await Recipe.find(query).to_list()
 
-    @staticmethod
     async def count_recipes():
         count = await Recipe.find().count()
         return count

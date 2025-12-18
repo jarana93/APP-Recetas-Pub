@@ -26,6 +26,7 @@ async def create_recipe(recipe: RecipeCreate, current_user: User = Depends(get_c
         "tipo_cocina": recipe_obj.tipo_cocina,
         "ingredientes": recipe_obj.ingredientes,
         "pasos": recipe_obj.pasos,
+        "tiempo_preparacion": recipe_obj.tiempo_preparacion,
         "username": recipe_obj.username,
         "image_url": recipe_obj.image_url,
         "usuario_id": str(recipe_obj.usuario_id) if recipe_obj.usuario_id else None
@@ -35,9 +36,10 @@ async def create_recipe(recipe: RecipeCreate, current_user: User = Depends(get_c
 async def search_recipes(
     nombre: Optional[str] = None, 
     ingredientes: Optional[Dict[str, IngredientInfo]] = None,
-    tipo_cocina: Optional[List[str]] = None
+    tipo_cocina: Optional[List[str]] = None,
+    max_tiempo_preparacion: Optional[int] = None
     ):
-    return await RecipeService.search(nombre, ingredientes, tipo_cocina)
+    return await RecipeService.search(nombre, ingredientes, tipo_cocina, max_tiempo_preparacion)
 
 @router.get("/num_recetas")
 async def num_recetas():

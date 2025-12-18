@@ -16,6 +16,7 @@ class Recipe(Document):
     ingredientes:  Dict[str, IngredientInfo] 
     pasos: Dict[str, str]
     image_url: Optional[str] = None
+    tiempo_preparacion: Optional[int] = None # minutos
     username: str
     usuario_id: Optional[PydanticObjectId] = None
 

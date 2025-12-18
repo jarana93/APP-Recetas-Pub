@@ -24,7 +24,24 @@ Mejorar la aplicación actual de recetas ("APP-Recetas") para convertirla en una
 3.  **Filtrado Avanzado**:
     - Filtrar búsqueda por tiempo máximo.
 
-### B. Experiencia Social (Prioridad Alta)
+### B. Crear front de la aplicación
+1.  **Pagina de inicio**:
+    - Mostrar las recetas más recientes
+    - Mostrar una pequeña caja en la parte derecha superior para poder hacer login en la app.
+    - Mostrar una pequeña caja en la parte derecha superior para poder hacer registro en la app.
+    - Mostrar una barra de búsqueda superior para poder buscar recetas. Que también se pueda buscar por ingredientes y tipos.
+2.  **Pagina de login**:
+    - Mostrar el formulario de login.
+3.  **Pagina de registro**:
+    - Mostrar el formulario de registro.
+4.  **Pagina de perfil**:
+    - Mostrar las recetas del usuario logueado.
+5.  **Pagina de receta**:
+    - Mostrar la receta seleccionada.
+6.  **Pagina de búsqueda**:
+    - Mostrar las recetas que coinciden con la búsqueda.
+
+### C. Experiencia Social (Prioridad Alta)
 1.  **Sistema de Valoraciones y Reseñas**:
     - Los usuarios registrados deben poder puntuar (1-5 estrellas) y comentar recetas de otros.
     - Calcular el promedio de estrellas para cada receta.
@@ -34,7 +51,7 @@ Mejorar la aplicación actual de recetas ("APP-Recetas") para convertirla en una
 3.  **Perfiles de Usuario Públicos**:
     - Ver perfil de un creador con su lista de recetas publicadas.
 
-### C. Utilidades para el Usuario
+### D. Utilidades para el Usuario
 1.  **Lista de la Compra**:
     - Generar una lista de ingredientes a partir de una o varias recetas seleccionadas.
 

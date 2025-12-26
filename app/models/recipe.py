@@ -2,7 +2,7 @@ from beanie import Document, Indexed, PydanticObjectId
 from pydantic import BaseModel
 from datetime import datetime
 from typing import List, Optional, Dict
-from app.models.user import User
+
 
 class IngredientInfo(BaseModel):
     cantidad: Optional[float] = None

@@ -15,6 +15,7 @@ router = APIRouter(prefix="/recipes", tags=["Recipes"])
 async def create_recipe(recipe: RecipeCreate, current_user: User = Depends(get_current_user)):
     data = recipe.model_dump()
     data["usuario_id"] = current_user.id
+    data["username"] = current_user.username
     recipe_obj = await RecipeService.create_recipe(data)
     # Convertir ObjectId a string para la respuesta
     recipe_id_str = str(recipe_obj.id)
@@ -32,14 +33,21 @@ async def create_recipe(recipe: RecipeCreate, current_user: User = Depends(get_c
         "usuario_id": str(recipe_obj.usuario_id) if recipe_obj.usuario_id else None
     }
  
-@router.get("/search")
+@router.get("/search", response_model=List[RecipeResponse])
 async def search_recipes(
     nombre: Optional[str] = None, 
     ingredientes: Optional[Dict[str, IngredientInfo]] = None,
     tipo_cocina: Optional[List[str]] = None,
-    max_tiempo_preparacion: Optional[int] = None
+    max_tiempo_preparacion: Optional[int] = None,
+    username: Optional[str] = None
     ):
-    return await RecipeService.search(nombre, ingredientes, tipo_cocina, max_tiempo_preparacion)
+    return await RecipeService.search(nombre, ingredientes, tipo_cocina, max_tiempo_preparacion, username)
+
+@router.get("/mis_recetas", response_model=List[RecipeResponse])
+async def mis_recetas(
+    current_user: User = Depends(get_current_user)
+    ):
+    return await RecipeService.search(username=current_user.username)
 
 @router.get("/num_recetas")
 async def num_recetas():
@@ -125,3 +133,33 @@ async def delete_recipe(
     # 5. Retornar respuesta vacía (204 No Content)
     # Al definir status_code=204 en el decorador, FastAPI sabe que no debe esperar un return
     return None
+
+@router.get("/{recipe_id}")
+async def get_recipe_by_id(recipe_id: PydanticObjectId):
+    """
+    Obtiene una receta por su ID.
+    Cualquiera puede ver una receta (Público).
+    """
+    recipe = await Recipe.get(recipe_id)
+    
+    if not recipe:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Receta no encontrada"
+        )
+        
+    # Convertir ObjectId a string para la respuesta
+    recipe_id_str = str(recipe.id)
+    return {
+        "id": recipe_id_str,
+        "_id": recipe_id_str,
+        "nombre": recipe.nombre,
+        "descripcion": recipe.descripcion,
+        "tipo_cocina": recipe.tipo_cocina,
+        "ingredientes": recipe.ingredientes,
+        "pasos": recipe.pasos,
+        "tiempo_preparacion": recipe.tiempo_preparacion,
+        "username": recipe.username,
+        "image_url": recipe.image_url,
+        "usuario_id": str(recipe.usuario_id) if recipe.usuario_id else None
+    }

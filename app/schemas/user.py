@@ -9,3 +9,7 @@ class UserRead(BaseModel):
     _id: str
     username: str
     email: str
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str

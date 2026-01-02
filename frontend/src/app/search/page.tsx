@@ -6,7 +6,7 @@ export default function SearchPage() {
                 <input
                     type="text"
                     placeholder="Nombre, ingredientes, tipo de cocina..."
-                    className="flex-grow p-3 rounded-lg border focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none"
+                    className="flex-grow p-3 rounded-lg border focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none text-black"
                 />
                 <button className="bg-orange-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-orange-700 transition">
                     Buscar

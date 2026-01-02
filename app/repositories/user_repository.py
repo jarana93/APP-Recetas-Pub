@@ -9,7 +9,6 @@ class UserRepository:
         return await user.insert()
 
     @staticmethod
-
     async def get_by_email(email: EmailStr) -> Optional[User]:
         # user = await User.find_one(User.email == email)
         user = await User.find_one({"email": email})

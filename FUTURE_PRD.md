@@ -16,7 +16,7 @@ Mejorar la aplicación actual de recetas ("APP-Recetas") para convertirla en una
 
 ## 4. Nuevas Funcionalidades Solicitadas (Roadmap)
 
-### A. Mejora del Contenido de Receta
+### A. Mejora del Contenido de Receta [IMPLEMENTADO]
 1.  **Gestión de Imágenes**:
     - Integrar subida de imágenes para la portada de la receta (URL o almacenamiento).
 2.  **Metadatos Estructurados**:
@@ -24,7 +24,7 @@ Mejorar la aplicación actual de recetas ("APP-Recetas") para convertirla en una
 3.  **Filtrado Avanzado**:
     - Filtrar búsqueda por tiempo máximo.
 
-### B. Crear front de la aplicación
+### B. Crear front de la aplicación [IMPLEMENTADO]
 1.  **Pagina de inicio**:
     - Mostrar las recetas más recientes
     - Mostrar una pequeña caja en la parte derecha superior para poder hacer login en la app.
@@ -36,9 +36,12 @@ Mejorar la aplicación actual de recetas ("APP-Recetas") para convertirla en una
     - Mostrar el formulario de registro.
 4.  **Pagina de perfil**:
     - Mostrar las recetas del usuario logueado.
-5.  **Pagina de receta**:
+5.  **Pagina para añadir una nueva receta** [IMPLEMENTADO]:
+    - Una vez logueado el usuario, se mostrará un nuevo botón en la parte superior derecha de la página de inicio.
+    - Al hacer click en el botón, se mostrará un formulario para añadir una nueva receta.
+6.  **Pagina de receta** [IMPLEMENTADO]:
     - Mostrar la receta seleccionada.
-6.  **Pagina de búsqueda**:
+7.  **Pagina de búsqueda**:
     - Mostrar las recetas que coinciden con la búsqueda.
 
 ### C. Experiencia Social (Prioridad Alta)

@@ -12,7 +12,8 @@ class RecipeRepository:
         nombre: Optional[str] = None, 
         ingredientes: Optional[Dict[str, IngredientInfo]] = None,
         tipo_cocina: Optional[List[str]] = None,
-        max_tiempo_preparacion: Optional[int] = None
+        max_tiempo_preparacion: Optional[int] = None,
+        username: Optional[str] = None
     ) -> List[Recipe]:
         query = {}
         if nombre:
@@ -34,9 +35,13 @@ class RecipeRepository:
 
         if max_tiempo_preparacion is not None:
             query["tiempo_preparacion"] = {"$lte": max_tiempo_preparacion}
+        
+        if username:
+            query["username"] = {"$regex": username, "$options": "i"}
                      
         return await Recipe.find(query).to_list()
 
+    @staticmethod
     async def count_recipes():
         count = await Recipe.find().count()
         return count

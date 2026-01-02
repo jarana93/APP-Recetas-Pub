@@ -8,6 +8,7 @@ export interface Recipe {
     ingredientes: Record<string, { cantidad: number; unidad: string }>;
     pasos: Record<string, string>;
     image_url?: string;
+    tiempo_preparacion?: number;
     username: string;
     usuario_id?: string;
 }
@@ -20,17 +21,44 @@ export const recipeService = {
     },
 
     async getRecipeById(id: string): Promise<Recipe> {
-        // Currently no direct GET by ID in the backend, we might need to add it 
-        // or search by name/id in search endpoint if supported.
-        // For now, let's assume search can work or we'll add it.
-        const res = await fetch(`${API_BASE_URL}/recipes/search?id=${id}`);
-        const data = await res.json();
-        return data[0];
+        const res = await fetch(`${API_BASE_URL}/recipes/${id}`);
+        if (!res.ok) {
+            if (res.status === 404) throw new Error("Recipe not found");
+            throw new Error("Failed to fetch recipe");
+        }
+        return res.json();
+    },
+
+    async createRecipe(recipeData: Partial<Recipe>, token: string): Promise<Recipe> {
+        const res = await fetch(`${API_BASE_URL}/recipes/`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(recipeData)
+        });
+
+        if (!res.ok) {
+            const error = await res.json();
+            throw new Error(error.detail || "Failed to create recipe");
+        }
+        return res.json();
     },
 
     async searchRecipes(query: string): Promise<Recipe[]> {
         const res = await fetch(`${API_BASE_URL}/recipes/search?nombre=${query}`);
         if (!res.ok) throw new Error("Search failed");
+        return res.json();
+    },
+
+    async getMyRecipes(token: string): Promise<Recipe[]> {
+        const res = await fetch(`${API_BASE_URL}/recipes/mis_recetas`, {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+        if (!res.ok) throw new Error("Failed to fetch my recipes");
         return res.json();
     }
 };

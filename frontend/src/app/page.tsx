@@ -1,6 +1,22 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const [query, setQuery] = useState("");
+  const router = useRouter();
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (query.trim()) {
+      router.push(`/search?q=${encodeURIComponent(query)}`);
+    } else {
+      router.push("/search");
+    }
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
       {/* Hero Section */}
@@ -11,13 +27,30 @@ export default function Home() {
         <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
           La mayor comunidad de amantes de la cocina. Encuentra inspiración para tu próxima comida o comparte tus secretos culinarios.
         </p>
-        <div className="flex justify-center gap-4">
-          <Link href="/search" className="bg-orange-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-orange-700 transition shadow-lg shadow-orange-200">
-            Explorar Recetas
-          </Link>
-          <Link href="/register" className="bg-white text-orange-600 border-2 border-orange-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-orange-50 transition">
-            Unirse Ahora
-          </Link>
+        <div className="flex flex-col md:flex-row justify-center items-center gap-4">
+          <form
+            onSubmit={handleSearch}
+            className="flex w-full max-w-md bg-white border-2 border-orange-100 rounded-xl overflow-hidden shadow-sm focus-within:border-orange-600 transition-colors"
+          >
+            <input
+              type="text"
+              placeholder="¿Qué quieres cocinar?"
+              className="flex-grow px-4 py-3 text-gray-700 focus:outline-none"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <button
+              type="submit"
+              className="bg-orange-600 text-white px-6 py-3 font-bold hover:bg-orange-700 transition"
+            >
+              Buscar
+            </button>
+          </form>
+          <div className="flex gap-4">
+            <Link href="/search" className="bg-orange-50 text-orange-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-orange-100 transition">
+              Explorar Todas
+            </Link>
+          </div>
         </div>
       </section>
 

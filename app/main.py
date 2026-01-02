@@ -22,7 +22,23 @@ async def lifespan(app: FastAPI):
 
     # Evento de shutdown (opcional)
 
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI(title="Recetario MongoDB API", lifespan=lifespan)
+
+# Configuración de CORS
+origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Asegurar que existe el directorio de estáticos
 os.makedirs("static/images", exist_ok=True)

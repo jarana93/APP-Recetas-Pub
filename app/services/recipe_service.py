@@ -12,3 +12,7 @@ class RecipeService:
     @staticmethod
     async def count( ):
         return await RecipeRepository.count_recipes()
+
+    @staticmethod
+    async def get_random_recipes(limit: int = 3):
+        return await RecipeRepository.get_random_recipes(limit)

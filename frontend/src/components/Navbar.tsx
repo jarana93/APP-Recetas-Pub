@@ -2,9 +2,17 @@
 
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
+import { useEffect, useState } from "react";
 
 export default function Navbar() {
     const { isAuthenticated, logout, user } = useAuth();
+    const [mounted, setMounted] = useState(false);
+
+    // Evitar errores de hidratación asegurando que el contenido del cliente
+    // solo se renderice después del montaje inicial.
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     return (
         <nav className="border-b bg-white">
@@ -20,7 +28,7 @@ export default function Navbar() {
                         </div>
                     </div>
                     <div className="flex items-center space-x-4">
-                        {isAuthenticated ? (
+                        {!mounted ? null : isAuthenticated ? (
                             <>
                                 <span className="text-gray-700 text-sm">Hola, {user?.username}</span>
                                 <Link href="/recipe/create" className="bg-green-600 text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-green-700 transition">

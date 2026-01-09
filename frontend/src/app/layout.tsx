@@ -34,7 +34,7 @@ export default function RootLayout({
       >
         <AuthProvider>
           <Navbar />
-          <main className="flex-grow">
+          <main className="flex-grow bg-[#CCE3D1]">
             {children}
           </main>
           <Footer />

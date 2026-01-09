@@ -45,3 +45,8 @@ class RecipeRepository:
     async def count_recipes():
         count = await Recipe.find().count()
         return count
+
+    @staticmethod
+    async def get_random_recipes(limit: int = 3) -> List[Recipe]:
+        pipeline = [{"$sample": {"size": limit}}]
+        return await Recipe.aggregate(pipeline).to_list()

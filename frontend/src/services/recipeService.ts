@@ -60,5 +60,11 @@ export const recipeService = {
         });
         if (!res.ok) throw new Error("Failed to fetch my recipes");
         return res.json();
+    },
+
+    async getRandomRecipes(limit: number = 3): Promise<Recipe[]> {
+        const res = await fetch(`${API_BASE_URL}/recipes/random?limit=${limit}`);
+        if (!res.ok) throw new Error("Failed to fetch random recipes");
+        return res.json();
     }
 };

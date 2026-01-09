@@ -53,6 +53,27 @@ async def mis_recetas(
 async def num_recetas():
     return await RecipeService.count()
 
+@router.get("/random", response_model=List[RecipeResponse])
+async def get_random_recipes(limit: int = 3):
+    recetas = await RecipeService.get_random_recipes(limit)
+    resultado = []
+    for r in recetas:
+        recipe_id_str = str(r["_id"])
+        resultado.append({
+            "id": recipe_id_str,
+            "_id": recipe_id_str,
+            "nombre": r["nombre"],
+            "descripcion": r.get("descripcion"),
+            "tipo_cocina": r.get("tipo_cocina", []),
+            "ingredientes": r.get("ingredientes", {}),
+            "pasos": r.get("pasos", {}),
+            "tiempo_preparacion": r.get("tiempo_preparacion"),
+            "username": r.get("username"),
+            "image_url": r.get("image_url"),
+            "usuario_id": str(r["usuario_id"]) if r.get("usuario_id") else None
+        })
+    return resultado
+
 @router.patch("/{recipe_id}", response_model=Recipe)
 async def update_recipe(
     recipe_id: PydanticObjectId,

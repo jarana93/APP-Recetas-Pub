@@ -4,6 +4,10 @@ import pytest
 import pytest_asyncio
 import asyncio
 from typing import AsyncGenerator, cast, Any
+
+# Ensure the project root is in the Python path for imports
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
 from httpx import AsyncClient, ASGITransport
 from unittest.mock import patch, AsyncMock
 
@@ -15,9 +19,6 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from app.models.recipe import Recipe
 from app.models.user import User
 from app.core.security import create_access_token, hash_password
-
-# Ensure the project root is in the Python path for imports
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 # Override database name for tests
 settings.DB_NAME = "test_recetario_db"

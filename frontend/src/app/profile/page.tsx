@@ -6,7 +6,7 @@ import { recipeService, Recipe } from "@/services/recipeService";
 import Link from "next/link";
 
 export default function ProfilePage() {
-    const { token, user, loading: authLoading } = useAuth();
+    const { token, user, loading: authLoading, logout } = useAuth();
     const [recipes, setRecipes] = useState<Recipe[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -21,8 +21,13 @@ export default function ProfilePage() {
             try {
                 const data = await recipeService.getMyRecipes(token);
                 setRecipes(data);
-            } catch (err) {
+            } catch (err: any) {
                 console.error("Error fetching recipes:", err);
+                if (err.status === 401) {
+                    // Token invalid or expired
+                    logout();
+                    return;
+                }
                 setError("No se pudieron cargar tus recetas.");
             } finally {
                 setLoading(false);

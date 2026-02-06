@@ -55,6 +55,7 @@ export default function Home() {
               className="flex-grow px-4 py-3 text-gray-700 focus:outline-none"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              suppressHydrationWarning
             />
             <button
               type="submit"
@@ -92,7 +93,7 @@ export default function Home() {
             randomRecipes.map((recipe) => (
               <Link
                 key={recipe.id}
-                href={`/recipes/${recipe.id}`}
+                href={`/recipe/${recipe.id}`}
                 className="group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
               >
                 <div className="aspect-video relative overflow-hidden bg-gray-100">

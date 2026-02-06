@@ -58,20 +58,24 @@ async def get_random_recipes(limit: int = 3):
     recetas = await RecipeService.get_random_recipes(limit)
     resultado = []
     for r in recetas:
-        recipe_id_str = str(r["_id"])
-        resultado.append({
-            "id": recipe_id_str,
-            "_id": recipe_id_str,
-            "nombre": r["nombre"],
-            "descripcion": r.get("descripcion"),
-            "tipo_cocina": r.get("tipo_cocina", []),
-            "ingredientes": r.get("ingredientes", {}),
-            "pasos": r.get("pasos", {}),
-            "tiempo_preparacion": r.get("tiempo_preparacion"),
-            "username": r.get("username"),
-            "image_url": r.get("image_url"),
-            "usuario_id": str(r["usuario_id"]) if r.get("usuario_id") else None
-        })
+        try:
+            recipe_id_str = str(r["_id"])
+            resultado.append({
+                "id": recipe_id_str,
+                "_id": recipe_id_str,
+                "nombre": r.get("nombre", "Receta sin nombre"),
+                "descripcion": r.get("descripcion"),
+                "tipo_cocina": r.get("tipo_cocina", []),
+                "ingredientes": r.get("ingredientes", {}),
+                "pasos": r.get("pasos", {}),
+                "tiempo_preparacion": r.get("tiempo_preparacion"),
+                "username": r.get("username", "Anónimo"),
+                "image_url": r.get("image_url"),
+                "usuario_id": str(r["usuario_id"]) if r.get("usuario_id") else None
+            })
+        except Exception as e:
+            # Si una receta está muy mal formada, la saltamos para no romper todo el endpoint
+            continue
     return resultado
 
 @router.patch("/{recipe_id}", response_model=Recipe)

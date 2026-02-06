@@ -49,4 +49,6 @@ class RecipeRepository:
     @staticmethod
     async def get_random_recipes(limit: int = 3) -> List[Recipe]:
         pipeline = [{"$sample": {"size": limit}}]
-        return await Recipe.aggregate(pipeline).to_list()
+        collection = Recipe.get_pymongo_collection()
+        cursor = collection.aggregate(pipeline)
+        return await cursor.to_list(length=limit)

@@ -60,6 +60,9 @@ htmlcov/
 .tox/
 .hypothesis/
 
+#Resultados de test
+*test_*.txt
+
 # Debugpy
 .debugpy/
 

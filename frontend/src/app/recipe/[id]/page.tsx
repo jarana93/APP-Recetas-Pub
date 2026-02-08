@@ -5,6 +5,7 @@ import { recipeService, Recipe } from "@/services/recipeService";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
+import { generateGoogleCalendarUrl } from "@/utils/calendarUtils";
 
 export default function RecipeDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const [recipe, setRecipe] = useState<Recipe | null>(null);
@@ -348,6 +349,15 @@ export default function RecipeDetailPage({ params }: { params: Promise<{ id: str
                                 </div>
                             </div>
                             {/* Future actions: Favorite, Edit (if owner) */}
+                            <button
+                                onClick={() => {
+                                    const url = generateGoogleCalendarUrl(recipe.nombre, window.location.href);
+                                    window.open(url, '_blank');
+                                }}
+                                className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition flex items-center gap-2"
+                            >
+                                📅 Planificar para Hoy
+                            </button>
                         </div>
 
                         {recipe.descripcion && (

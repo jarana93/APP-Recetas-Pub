@@ -142,3 +142,4 @@ settings.local.py
 # Archivos temporales de IDE
 .vscode/.DS_Store
 .idea/.DS_Store
+.env

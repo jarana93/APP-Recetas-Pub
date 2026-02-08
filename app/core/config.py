@@ -1,14 +1,10 @@
-from pydantic_settings import BaseSettings
-from pydantic import ConfigDict
-from dotenv import dotenv_values
-
-config = dotenv_values(".env")
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    model_config = ConfigDict(env_file=".env")
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding='utf-8', extra='ignore')
     
     ATLAS_URI: str 
-    DB_NAME: str 
+    DB_NAME: str = "recetas_db"
     # Colecciones
     COLLECTION_USERS: str = "Users"
     COLLECTION_RECETAS: str = "Recetas"
@@ -16,8 +12,4 @@ class Settings(BaseSettings):
     SECRET_KEY: str  # para JWT
     ALGORITHM: str = "HS256"
 
-settings = Settings( ATLAS_URI= str(config["ATLAS_URI"]), 
-                     DB_NAME= str(config["DB_NAME"]),
-                     SECRET_KEY=str(config["SECRET_KEY"]),
-                     ALGORITHM= str(config["ALGORITHM"])  
-                       )
+settings = Settings()

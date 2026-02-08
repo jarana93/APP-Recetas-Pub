@@ -3,12 +3,15 @@
 # venv/
 # env/
 # ENV/
-# .env.local
-# .env.*.local
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
 
 # Variables de entorno
-# .env
-.env.example
+.env
+# .env.example
 
 # IDE / Editores
 # .vscode/

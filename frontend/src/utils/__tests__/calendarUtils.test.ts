@@ -1,3 +1,4 @@
+import { describe, it } from 'node:test';
 import { generateGoogleCalendarUrl } from '../calendarUtils';
 
 describe('generateGoogleCalendarUrl', () => {
@@ -19,7 +20,7 @@ describe('generateGoogleCalendarUrl', () => {
         expect(url).toContain('https://calendar.google.com/calendar/render?action=TEMPLATE');
         expect(url).toContain('text=Comida%3A%20Test%20Recipe');
         expect(url).toContain('details=Preparar%20receta%3A%20Test%20Recipe%0AURL%3A%20http%3A%2F%2Flocalhost%2Frecipe%2F1');
-        expect(url).toMatch(/dates=\d{8}T\d{6}\/\d{8}T\d{6}/); // Check date format
+        expect(url).toMatch(/dates=\d{8}T\d{6}Z\/\d{8}T\d{6}Z/); // Check date format
 
         jest.useRealTimers();
     });

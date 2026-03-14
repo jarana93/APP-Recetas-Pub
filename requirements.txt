@@ -20,7 +20,7 @@ httptools==0.7.1
 httpx==0.27.0
 idna==3.11
 iniconfig==2.3.0
-Jinja2==3.1.6
+Jinja2==3.1.6 
 jinja2-time==0.2.0
 lazy-model==0.3.0
 make==0.1.6.post2
